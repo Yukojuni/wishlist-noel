@@ -62,12 +62,6 @@ h1{position:relative;margin:22px 0 0;font-size:48px;line-height:.98;letter-spaci
 .e2{animation-delay:-5s}.e3{animation-delay:-2.5s}
 @keyframes expr{0%,33%{opacity:1}33.4%,100%{opacity:0}}
 
-/* bandeau crème */
-.intro{background:#FFF4E2;color:#141413;padding:30px 20px;border-radius:28px 28px 0 0;display:flex;flex-direction:column;gap:14px}
-.intro p{margin:0}
-.intro .big{font-size:24px;line-height:1.1;color:#0E3B2C}
-.intro .note{font-size:13px;line-height:1.4;padding:12px 14px;border:2px dashed #C8321F;border-radius:14px;color:#8E2014}
-
 /* portes */
 #envies{padding:36px 20px 40px}
 .sechead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
@@ -214,15 +208,10 @@ footer .small{font-size:14px;color:#4A4A45;max-width:280px}
     </a>
   </header>
 
-  <section class="intro">
-    <p class="big bagel">Un clic, t'es sur le produit. Facile.</p>
-    <p class="note"><strong>Chaussettes :</strong> non. Enfin… on peut discuter.</p>
-  </section>
-
   <section id="envies">
     <div class="sechead">
       <h2 class="bagel">Mes envies</h2>
-      <span class="count" id="count">0/3 ouverts</span>
+      <span class="count" id="count">0/2 ouverts</span>
     </div>
     <div class="track"><div class="bar" id="bar"></div></div>
     <p class="hint">Une porte, un cadeau. Vas-y, ouvre.</p>
@@ -286,7 +275,7 @@ const GIFTS = [
     site: 'Fnac', fine: 'Lien cassé ? La Fnac en vrai, ça marche aussi.'
   },
   {
-    id: 'parfum', tag: 'Dupe OK', bg: '#7A2E4A', fg: '#FFF4E2', span: 1, rows: 1,
+    id: 'parfum', tag: 'Dupe OK', bg: '#7A2E4A', fg: '#FFF4E2', span: 1, rows: 2,
     name: 'Oud Maracuja (ou un dupe)',
     title: 'Oud Maracujá — Maison Crivelli',
     meta: 'Extrait de parfum · 50 ml', price: '215 €', envie: 5,
@@ -295,14 +284,6 @@ const GIFTS = [
     url: 'https://maisoncrivelli.com/fr-fr/products/oud-maracuja?variant=55842068005129',
     site: 'Maison Crivelli', fine: 'L’original ou un dupe : même odeur, même joie.'
   },
-  {
-    id: 'resto', tag: 'IRL', bg: '#1F6B4A', fg: '#FFF4E2', span: 1, rows: 1,
-    name: 'Un resto avec toi',
-    title: 'Un resto avec toi',
-    meta: 'Pas en ligne', price: 'Ton temps', envie: 5,
-    quote: '« Tu choisis le resto, je choisis le dessert. »',
-    image: null, url: null, site: null, fine: 'Faut juste trouver un créneau.'
-  }
 ];
 
 /* ------- Avatar ------- */
