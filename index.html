@@ -95,6 +95,27 @@ h2{margin:0;font-size:32px;line-height:1}
 .closeall{margin-top:16px;min-height:44px;padding:0 16px;border:2px solid #F2B544;border-radius:999px;background:transparent;color:#F2B544;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
 .closeall[hidden]{display:none}
 
+/* vinyles */
+#vinyles{padding:8px 0 44px}
+#vinyles .sechead,#vinyles .hint{padding:0 20px}
+.crate{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;padding:6px 20px 14px;scrollbar-width:none}
+.crate::-webkit-scrollbar{display:none}
+.rec{flex:0 0 186px;scroll-snap-align:start;border:0;padding:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.rec:focus-visible{outline:3px solid #F2B544;outline-offset:4px;border-radius:12px}
+.rec .stack{position:relative;width:150px;height:150px;margin-bottom:12px}
+.rec .disc{position:absolute;top:6px;left:6px;width:138px;height:138px;border-radius:50%;background:repeating-radial-gradient(circle,#1a1a1a 0 2px,#262626 2px 4px);transition:transform .6s cubic-bezier(.3,1.4,.5,1);animation:spin 4s linear infinite}
+.rec .disc::after{content:"";position:absolute;inset:44px;border-radius:50%;background:var(--lab);box-shadow:inset 0 0 0 4px rgba(0,0,0,.25)}
+.rec .disc::before{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:#0E3B2C;z-index:1}
+@keyframes spin{to{rotate:360deg}}
+.rec .sleeve{position:absolute;inset:0;border-radius:6px;overflow:hidden;background:#FFF4E2 center/cover no-repeat;box-shadow:0 6px 0 #082519,0 0 0 2px rgba(255,244,226,.15);display:flex;align-items:flex-end;padding:8px;transition:transform .4s cubic-bezier(.3,1.4,.5,1)}
+.rec .sleeve span{font-size:11px;font-weight:700;color:#141413;background:#FFF4E2;padding:3px 6px;border-radius:6px}
+.rec .disc{transform:translateX(34px);box-shadow:0 0 0 2px rgba(255,244,226,.18)}
+.rec:hover .disc,.rec:focus-visible .disc{transform:translateX(48px)}
+.rec:hover .sleeve{transform:rotate(-3deg)}
+.rec .ar{font-size:12px;font-weight:700;color:#F2B544;text-transform:uppercase;letter-spacing:.06em}
+.rec .al{font-weight:700;font-size:15px;line-height:1.2;margin-top:2px}
+.rec .pr{font-size:13px;color:#E6DCC8;margin-top:4px}
+
 /* bandeau défilant */
 .ticker{background:#C8321F;overflow:hidden;padding:14px 0}
 .marquee{display:flex;width:max-content;animation:slide 14s linear infinite;font-size:22px;color:#FFF4E2;white-space:nowrap}
@@ -211,12 +232,21 @@ footer .small{font-size:14px;color:#4A4A45;max-width:280px}
   <section id="envies">
     <div class="sechead">
       <h2 class="bagel">Mes envies</h2>
-      <span class="count" id="count">0/3 ouverts</span>
+      <span class="count" id="count">0/4 ouverts</span>
     </div>
     <div class="track"><div class="bar" id="bar"></div></div>
     <p class="hint">Une porte, un cadeau. Vas-y, ouvre.</p>
     <div class="grid" id="grid"></div>
     <button class="closeall" id="closeall" hidden>Tout refermer</button>
+  </section>
+
+  <section id="vinyles">
+    <div class="sechead">
+      <h2 class="bagel">Coin vinyles</h2>
+      <span class="count">Choisis-en un. Ou deux.</span>
+    </div>
+    <p class="hint">Pour la platine. Logique.</p>
+    <div class="crate" id="crate"></div>
   </section>
 
   <section class="ticker" aria-hidden="true">
@@ -265,7 +295,7 @@ footer .small{font-size:14px;color:#4A4A45;max-width:280px}
 /* ------- Les cadeaux : ajoute / modifie ici ------- */
 const GIFTS = [
   {
-    id: 'artbook', tag: 'Priorité', bg: '#E3A532', fg: '#0E3B2C', span: 2, rows: 2,
+    id: 'artbook', tag: 'Artbook', bg: '#E3A532', fg: '#0E3B2C', span: 2, rows: 2,
     name: 'Artbook Into the Spider-Verse',
     title: 'Spider-Man : The Art of the Movie — Into the Spider-Verse',
     meta: 'Livre relié · Titan · en anglais', price: '35,99 €', envie: 5,
@@ -294,6 +324,40 @@ const GIFTS = [
     url: 'https://make-it-shine.com/products/chaine-shiny-flower-tennis-argent-blanc-homme',
     site: 'Make it shine', fine: 'En ce moment : 1 bijou acheté = 1 offert (hors Premium et montres).'
   },
+  {
+    id: 'platine', tag: 'Le son', bg: '#C8321F', fg: '#FFF4E2', span: 3, rows: 1,
+    name: 'Platine vinyle Audio-Technica AT-LP60X',
+    title: 'Platine vinyle Audio-Technica AT-LP60X',
+    meta: 'Automatique · préampli intégré · noire', price: '135,99 €', envie: 5,
+    quote: '« Pour que mes vinyles arrêtent de sonner comme une radio de chantier. »',
+    image: 'https://static.fnac-static.com/multimedia/Images/FR/MDM/23/6f/f6/16150307/1540-1.jpg',
+    url: 'https://www.fnac.com/Platine-vinyle-Audio-Technica-AT-LP60XBK-platine-vinyle-stereo-a-entrainement-par-courroie-entierement-automatique-Noir/a17706743/w-4',
+    site: 'Fnac', fine: 'Pas d\u2019enceintes intégrées : elle se branche sur des enceintes actives.'
+  },
+];
+
+/* ------- Les vinyles : ajoute / modifie ici ------- */
+const VINYLS = [
+  { artist: 'Ino Casablanca', album: 'EXTASIAAAAA', meta: 'Double vinyle · précommande, dispo le 4 décembre', price: '26,99 €',
+    quote: '« Pour faire danser le salon. »',
+    image: 'https://static.fnac-static.com/multimedia/Images/FR/NR/49/5a/40/20994633/1545-1/tsp20261130094031/Extasiaaaaa.jpg',
+    url: 'https://www.fnac.com/a23783998/Ino-Casablanca-Extasiaaaaa-Vinyle-album', disc: '#F2B544' },
+  { artist: 'Josman', album: 'J.O.$', meta: 'Vinyle rouge et jaune', price: '29,99 €',
+    quote: '« Le premier album. Le classique. »',
+    image: 'https://static.fnac-static.com/multimedia/Images/FR/NR/58/40/31/20004952/1545-1/tsp20260312141118/J-O-Vinyle-Rouge-et-Jaune.jpg',
+    url: 'https://www.fnac.com/a22738311/Josman-J-O-Vinyle-Rouge-et-Jaune-Vinyle-album', disc: '#E3A532' },
+  { artist: 'Josman', album: 'SPLIT', meta: 'Vinyle', price: '27 €',
+    quote: '« 23 titres. Aucun à skipper. »',
+    image: 'https://static.fnac-static.com/multimedia/Images/FR/NR/24/36/e3/14890532/1540-1/tsp20221121160137/SPLIT.jpg',
+    url: 'https://www.fnac.com/a17546758/Josman-SPLIT-Vinyle-album', disc: '#E07A2F' },
+  { artist: 'Josman', album: 'M.A.N (Black Roses & Lost Feelings)', meta: 'Vinyle', price: '26,99 €',
+    quote: '« Black roses, en grand format. »',
+    image: 'https://static.fnac-static.com/multimedia/Images/FR/NR/23/36/e3/14890531/1540-1/tsp20221121161110/M-A-N-Black-Roses-Lost-Feelings.jpg',
+    url: 'https://www.fnac.com/a17546757/Josman-M-A-N-Black-Roses-et-Lost-Feelings-Vinyle-album', disc: '#141413' },
+  { artist: 'Josman', album: 'Dom Perignon Crying', meta: 'Double vinyle', price: '33,99 €',
+    quote: '« Le champagne qui pleure, sur platine. »',
+    image: 'https://static.fnac-static.com/multimedia/Images/FR/NR/e9/dd/2c/19717609/1540-1/tsp20251211164125/Dom-Perignon-Crying.jpg',
+    url: 'https://www.fnac.com/a22414667/Josman-Dom-Perignon-Crying-Vinyle-album', disc: '#7A2E4A' }
 ];
 
 /* ------- Avatar ------- */
@@ -379,7 +443,7 @@ GIFTS.forEach((g, i) => {
   door.addEventListener('click', () => { opened.add(i); door.className = 'door open'; door.setAttribute('aria-expanded', 'true'); door.tabIndex = -1; update(); cell.querySelector('.see').focus({ preventScroll: true }); });
   grid.appendChild(cell);
 });
-grid.addEventListener('click', e => { const b = e.target.closest('.see'); if (b) openSheet(+b.dataset.i); });
+grid.addEventListener('click', e => { const b = e.target.closest('.see'); if (b) { const i = +b.dataset.i; openSheet(GIFTS[i], `${GIFTS[i].tag} · cadeau n°${i + 1}`); } });
 const closeAll = document.getElementById('closeall');
 closeAll.addEventListener('click', () => {
   grid.querySelectorAll('.door').forEach(d => { d.className = 'door idle'; d.style.animationDelay = '0s,0s'; d.setAttribute('aria-expanded', 'false'); d.tabIndex = 0; });
@@ -393,6 +457,22 @@ function update() {
 }
 update();
 
+/* ------- Vinyles ------- */
+const crate = document.getElementById('crate');
+VINYLS.forEach((v, i) => {
+  const b = document.createElement('button');
+  b.className = 'rec';
+  b.setAttribute('aria-label', `${v.artist}, ${v.album}, ${v.price}`);
+  b.innerHTML = `<div class="stack"><div class="disc" style="--lab:${v.disc};animation-duration:${3 + i * 0.4}s"></div><div class="sleeve"><span>Vinyle</span></div></div>
+    <div class="ar">${v.artist}</div><div class="al">${v.album}</div><div class="pr">${v.price}</div>`;
+  b.querySelector('.sleeve').style.backgroundImage = `url("${v.image}")`;
+  b.addEventListener('click', () => openSheet({
+    title: `${v.artist} — ${v.album}`, meta: v.meta, price: v.price, envie: 5, quote: v.quote,
+    image: v.image, url: v.url, site: 'Fnac', fine: 'Si c\u2019est en rupture, la Fnac en magasin l\u2019a souvent.'
+  }, `Vinyle · ${v.artist}`));
+  crate.appendChild(b);
+});
+
 /* ------- Fiche cadeau ------- */
 const wrap = document.getElementById('sheetwrap');
 const confetti = document.getElementById('confetti');
@@ -405,10 +485,9 @@ const confetti = document.getElementById('confetti');
   }
 });
 let lastFocus = null;
-function openSheet(i) {
-  const g = GIFTS[i];
+function openSheet(g, chip) {
   lastFocus = document.activeElement;
-  document.getElementById('s-chip').textContent = `${g.tag} · cadeau n°${i + 1}`;
+  document.getElementById('s-chip').textContent = chip;
   const img = document.getElementById('s-img');
   const photo = img.parentElement;
   if (g.image) { img.src = g.image; img.alt = g.title; img.referrerPolicy = 'no-referrer'; img.style.display = ''; photo.style.display = ''; }
